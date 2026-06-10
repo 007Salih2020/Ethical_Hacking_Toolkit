@@ -1,0 +1,143 @@
+[
+  {
+    "finding_id": "FND-0001",
+    "title": "Exposed Remote Desktop Service",
+    "severity": "high",
+    "category": "network",
+    "affected_asset": "10.10.20.20:3389",
+    "description": "The environment exposes RDP to a broad network segment, increasing the likelihood of brute-force and credential replay attempts.",
+    "evidence": [
+      {
+        "source": "nmap",
+        "description": "Detected open RDP service on tcp/3389.",
+        "raw": {
+          "host": "10.10.20.20",
+          "port": 3389,
+          "service": "ms-wbt-server"
+        }
+      }
+    ],
+    "recommendation": "Restrict RDP to a bastion or VPN path, enforce MFA, and log interactive admin access.",
+    "source_tools": ["nmap"],
+    "cves": [],
+    "references": ["https://attack.mitre.org/techniques/T1021/001/"],
+    "tags": ["rdp", "remote administration", "external exposure"],
+    "compliance_mappings": [],
+    "mitre_techniques": ["T1021.001"],
+    "threat_context": null,
+    "confidence": 0.92,
+    "risk_score": 87.0
+  },
+  {
+    "finding_id": "FND-0002",
+    "title": "Weak TLS Cipher Suite Support",
+    "severity": "high",
+    "category": "web",
+    "affected_asset": "https://portal.demo.internal",
+    "description": "The web service accepts legacy TLS negotiation that does not meet a modern hardened baseline.",
+    "evidence": [
+      {
+        "source": "nuclei",
+        "description": "Template detected TLS 1.0 and weak ciphers.",
+        "raw": {
+          "template": "tls-weak-ciphers",
+          "severity": "high"
+        }
+      }
+    ],
+    "recommendation": "Disable weak ciphers and TLS 1.0/1.1, enforce TLS 1.2+, and revalidate with a transport scan.",
+    "source_tools": ["nuclei"],
+    "cves": [],
+    "references": ["https://owasp.org/www-project-top-ten/"],
+    "tags": ["tls", "encryption", "web"],
+    "compliance_mappings": [],
+    "mitre_techniques": ["T1190"],
+    "threat_context": null,
+    "confidence": 0.88,
+    "risk_score": 81.0
+  },
+  {
+    "finding_id": "FND-0003",
+    "title": "Outdated Apache HTTP Server Banner",
+    "severity": "medium",
+    "category": "patching",
+    "affected_asset": "https://legacy.demo.internal",
+    "description": "The server banner suggests Apache 2.4.49, which is associated with public vulnerability history and should be upgraded.",
+    "evidence": [
+      {
+        "source": "nuclei",
+        "description": "Detected outdated Apache banner.",
+        "raw": {
+          "version": "2.4.49",
+          "cve": "CVE-2021-41773"
+        }
+      }
+    ],
+    "recommendation": "Upgrade to a supported version, confirm module compatibility, and validate the final banner and package level.",
+    "source_tools": ["nuclei"],
+    "cves": ["CVE-2021-41773"],
+    "references": ["https://nvd.nist.gov/vuln/detail/CVE-2021-41773"],
+    "tags": ["apache", "cve", "outdated software"],
+    "compliance_mappings": [],
+    "mitre_techniques": ["T1190"],
+    "threat_context": null,
+    "confidence": 0.84,
+    "risk_score": 68.0
+  },
+  {
+    "finding_id": "FND-0004",
+    "title": "Missing Critical Security Headers",
+    "severity": "medium",
+    "category": "web",
+    "affected_asset": "https://portal.demo.internal",
+    "description": "The application response is missing defensive headers that reduce exploitability of browser-side attacks.",
+    "evidence": [
+      {
+        "source": "zap",
+        "description": "ZAP alert reported missing CSP and X-Frame-Options.",
+        "raw": {
+          "risk": "Medium",
+          "confidence": "High"
+        }
+      }
+    ],
+    "recommendation": "Add CSP, X-Frame-Options, X-Content-Type-Options, and HSTS based on application compatibility testing.",
+    "source_tools": ["zap"],
+    "cves": [],
+    "references": [],
+    "tags": ["security headers", "web hardening"],
+    "compliance_mappings": [],
+    "mitre_techniques": [],
+    "threat_context": null,
+    "confidence": 0.8,
+    "risk_score": 61.0
+  },
+  {
+    "finding_id": "FND-0005",
+    "title": "Central Log Forwarding Not Configured",
+    "severity": "high",
+    "category": "logging",
+    "affected_asset": "linux-host-01",
+    "description": "Local audit logging exists but is not forwarded to a central collector, weakening monitoring and incident response.",
+    "evidence": [
+      {
+        "source": "lynis",
+        "description": "Lynis-style report shows local logging but no evidence of centralized forwarding.",
+        "raw": {
+          "control": "LOGG-2190",
+          "status": "warning"
+        }
+      }
+    ],
+    "recommendation": "Forward audit and authentication logs to the SIEM, validate retention, and assign review ownership.",
+    "source_tools": ["lynis"],
+    "cves": [],
+    "references": [],
+    "tags": ["logging", "monitoring", "siem"],
+    "compliance_mappings": [],
+    "mitre_techniques": ["T1562"],
+    "threat_context": null,
+    "confidence": 0.9,
+    "risk_score": 79.0
+  }
+]

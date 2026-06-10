@@ -1,0 +1,22 @@
+{
+  "findings": [
+    {
+      "title": "Weak TLS Cipher Suite Support",
+      "severity": "high",
+      "asset": "https://portal.demo.internal",
+      "description": "Server supports TLS 1.0 and weak ciphers that do not meet a hardened enterprise baseline.",
+      "references": ["https://owasp.org/www-project-top-ten/"],
+      "cves": [],
+      "tags": ["tls", "web", "encryption"]
+    },
+    {
+      "title": "Outdated Apache HTTP Server Banner",
+      "severity": "medium",
+      "asset": "https://legacy.demo.internal",
+      "description": "Banner suggests Apache 2.4.49, which is associated with known public vulnerabilities.",
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2021-41773"],
+      "cves": ["CVE-2021-41773"],
+      "tags": ["apache", "cve", "outdated software"]
+    }
+  ]
+}

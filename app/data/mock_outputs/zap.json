@@ -1,0 +1,18 @@
+{
+  "alerts": [
+    {
+      "alert": "Missing Content Security Policy Header",
+      "risk": "Medium",
+      "confidence": "High",
+      "url": "https://portal.demo.internal",
+      "description": "The site does not set a Content-Security-Policy header."
+    },
+    {
+      "alert": "Missing X-Frame-Options Header",
+      "risk": "Medium",
+      "confidence": "High",
+      "url": "https://portal.demo.internal",
+      "description": "The site does not set an X-Frame-Options header."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "findings": [
+    {
+      "check_id": "CKV_AWS_24",
+      "title": "Security Group Allows RDP From Internet",
+      "severity": "critical",
+      "asset": "iac/main.tf",
+      "description": "Terraform security group permits 3389/tcp from 0.0.0.0/0.",
+      "recommendation": "Restrict ingress to approved admin ranges or remove the rule."
+    },
+    {
+      "check_id": "CKV_AWS_158",
+      "title": "Load Balancer Access Logging Disabled",
+      "severity": "high",
+      "asset": "iac/alb.tf",
+      "description": "Application Load Balancer access logging is not enabled.",
+      "recommendation": "Enable access logging and central retention for monitoring and investigations."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "hosts": [
+    {
+      "ip": "10.10.20.15",
+      "services": [
+        {"port": 443, "service_name": "HTTPS", "software": "nginx 1.18.0"}
+      ]
+    },
+    {
+      "ip": "10.10.20.30",
+      "services": [
+        {"port": 8443, "service_name": "HTTPS", "software": "Apache httpd 2.4.49"}
+      ]
+    }
+  ]
+}

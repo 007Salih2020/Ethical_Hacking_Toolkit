@@ -1,0 +1,230 @@
+{
+  "rules": [
+    {
+      "rule_id": "remote_admin_exposure",
+      "keywords": ["rdp", "3389", "remote desktop", "remote administration", "vpn exposure", "ssh exposure"],
+      "mappings": [
+        {
+          "framework": "iso27001",
+          "control_id": "A.8.20",
+          "control_title": "Network security",
+          "status": "Fail",
+          "rationale": "Remote administration exposure increases attack surface and should be restricted to managed pathways.",
+          "remediation": "Restrict remote administration to VPN or bastion access, enforce MFA, and segment management planes."
+        },
+        {
+          "framework": "nist80053",
+          "control_id": "AC-17",
+          "control_title": "Remote Access",
+          "status": "Fail",
+          "rationale": "Remote access controls are not sufficiently constrained for the observed exposure.",
+          "remediation": "Implement approved remote access paths, strong authentication, and session monitoring."
+        },
+        {
+          "framework": "cis",
+          "control_id": "CIS Control 12",
+          "control_title": "Network Infrastructure Management",
+          "status": "Partial",
+          "rationale": "Management interfaces should be controlled and continuously reviewed.",
+          "remediation": "Inventory exposed services and remove unnecessary external reachability."
+        },
+        {
+          "framework": "mitre",
+          "control_id": "T1021.001",
+          "control_title": "Remote Services: Remote Desktop Protocol",
+          "status": "Not Assessed",
+          "rationale": "Observed exposure aligns with a common attacker pathway for interactive remote access.",
+          "remediation": "Monitor, restrict, and harden remote service access."
+        }
+      ]
+    },
+    {
+      "rule_id": "weak_tls",
+      "keywords": ["tls", "cipher", "ssl", "encryption", "weak transport"],
+      "mappings": [
+        {
+          "framework": "iso27001",
+          "control_id": "A.8.24",
+          "control_title": "Use of cryptography",
+          "status": "Fail",
+          "rationale": "Weak cryptographic configuration reduces the effectiveness of data-in-transit protection.",
+          "remediation": "Disable weak protocols and ciphers, enforce TLS 1.2+, and validate the change with rescanning."
+        },
+        {
+          "framework": "nist80053",
+          "control_id": "SC-13",
+          "control_title": "Cryptographic Protection",
+          "status": "Fail",
+          "rationale": "The service does not demonstrate adequate transport-layer cryptographic strength.",
+          "remediation": "Update the server policy to approved cryptographic standards and rotate certificates if needed."
+        },
+        {
+          "framework": "cis",
+          "control_id": "CIS Control 3",
+          "control_title": "Data Protection",
+          "status": "Partial",
+          "rationale": "Sensitive network communications require stronger encryption controls.",
+          "remediation": "Apply hardened TLS baselines and verify with configuration tests."
+        },
+        {
+          "framework": "mitre",
+          "control_id": "T1190",
+          "control_title": "Exploit Public-Facing Application",
+          "status": "Not Assessed",
+          "rationale": "Weak transport controls increase the likelihood of interception or exploitation around public-facing assets.",
+          "remediation": "Harden the public-facing application stack and monitor for exploitation attempts."
+        }
+      ]
+    },
+    {
+      "rule_id": "outdated_software",
+      "keywords": ["outdated", "apache", "tomcat", "version", "banner", "patching", "cve"],
+      "mappings": [
+        {
+          "framework": "iso27001",
+          "control_id": "A.8.8",
+          "control_title": "Management of technical vulnerabilities",
+          "status": "Fail",
+          "rationale": "Version evidence suggests patching and technical vulnerability management are not current.",
+          "remediation": "Patch or replace the affected service and document validation in the vulnerability management process."
+        },
+        {
+          "framework": "nist80053",
+          "control_id": "SI-2",
+          "control_title": "Flaw Remediation",
+          "status": "Fail",
+          "rationale": "The observed version indicates delayed remediation of known security flaws.",
+          "remediation": "Apply vendor-supported versions and track remediation completion through change control."
+        },
+        {
+          "framework": "cis",
+          "control_id": "CIS Control 7",
+          "control_title": "Continuous Vulnerability Management",
+          "status": "Fail",
+          "rationale": "Exposure of outdated software indicates patch governance needs improvement.",
+          "remediation": "Add the asset to patch cadence reporting and verify closure with rescanning."
+        },
+        {
+          "framework": "mitre",
+          "control_id": "T1190",
+          "control_title": "Exploit Public-Facing Application",
+          "status": "Not Assessed",
+          "rationale": "Outdated public-facing software is a common entry vector for exploitation.",
+          "remediation": "Reduce external exposure until patching is completed."
+        }
+      ]
+    },
+    {
+      "rule_id": "logging_gap",
+      "keywords": ["logging", "log forwarding", "auditd", "monitoring", "siem", "telemetry"],
+      "mappings": [
+        {
+          "framework": "iso27001",
+          "control_id": "A.12.4",
+          "control_title": "Logging and monitoring (ISO/IEC 27001:2013)",
+          "status": "Fail",
+          "rationale": "Security-relevant logs are not collected or forwarded with sufficient rigor for monitoring and investigation.",
+          "remediation": "Enable centralized security logging, validate coverage, and retain evidence of log review."
+        },
+        {
+          "framework": "nist80053",
+          "control_id": "AU-6",
+          "control_title": "Audit Record Review, Analysis, and Reporting",
+          "status": "Fail",
+          "rationale": "Detection and review capability is weakened by missing or incomplete telemetry.",
+          "remediation": "Define log review ownership, centralize audit data, and validate alert coverage."
+        },
+        {
+          "framework": "cis",
+          "control_id": "CIS Control 8",
+          "control_title": "Audit Log Management",
+          "status": "Fail",
+          "rationale": "Log collection and retention do not meet expected defensive monitoring practices.",
+          "remediation": "Enable comprehensive audit logging and forward events to the monitoring platform."
+        },
+        {
+          "framework": "mitre",
+          "control_id": "T1562",
+          "control_title": "Impair Defenses",
+          "status": "Not Assessed",
+          "rationale": "Weak monitoring increases the chance that attacker activity will proceed undetected.",
+          "remediation": "Close telemetry gaps and validate detection efficacy against high-risk scenarios."
+        }
+      ]
+    },
+    {
+      "rule_id": "security_headers",
+      "keywords": ["security headers", "missing header", "content-security-policy", "x-frame-options", "http header"],
+      "mappings": [
+        {
+          "framework": "iso27001",
+          "control_id": "A.8.28",
+          "control_title": "Secure coding",
+          "status": "Partial",
+          "rationale": "The web application is missing basic defensive hardening controls.",
+          "remediation": "Apply security headers such as CSP, HSTS, X-Content-Type-Options, and frame protections."
+        },
+        {
+          "framework": "nist80053",
+          "control_id": "SI-10",
+          "control_title": "Information Input Validation",
+          "status": "Partial",
+          "rationale": "Observed hardening gaps indicate incomplete secure application protection controls.",
+          "remediation": "Harden the web tier baseline and validate through application security testing."
+        },
+        {
+          "framework": "cis",
+          "control_id": "CIS Control 16",
+          "control_title": "Application Software Security",
+          "status": "Partial",
+          "rationale": "The application stack is missing standard hardening measures.",
+          "remediation": "Adopt a secure web baseline and test header enforcement in CI/CD."
+        }
+      ]
+    },
+    {
+      "rule_id": "internet_exposed_iac",
+      "keywords": ["security group", "0.0.0.0/0", "internet exposure", "iac", "terraform", "open ingress"],
+      "mappings": [
+        {
+          "framework": "iso27001",
+          "control_id": "A.8.20",
+          "control_title": "Network security",
+          "status": "Fail",
+          "rationale": "The infrastructure definition allows excessive inbound access.",
+          "remediation": "Limit ingress rules to approved administrative ranges and formal change control."
+        },
+        {
+          "framework": "nist80053",
+          "control_id": "SC-7",
+          "control_title": "Boundary Protection",
+          "status": "Fail",
+          "rationale": "Boundary protection is weakened by overly broad network access in infrastructure code.",
+          "remediation": "Apply least-privilege network policies and enforce IaC checks before deployment."
+        },
+        {
+          "framework": "cis",
+          "control_id": "CIS Control 4",
+          "control_title": "Secure Configuration of Enterprise Assets and Software",
+          "status": "Fail",
+          "rationale": "IaC baselines are not preventing insecure network exposure.",
+          "remediation": "Add blocking policy checks for wide-open ingress rules."
+        }
+      ]
+    },
+    {
+      "rule_id": "ai_governance",
+      "keywords": ["ai", "llm", "model policy", "authorized use", "ai governance"],
+      "mappings": [
+        {
+          "framework": "iso27001",
+          "control_id": "A.5.1",
+          "control_title": "Policies for information security",
+          "status": "Partial",
+          "rationale": "AI-enabled security workflows require explicit approved-use policy, review, and evidence retention.",
+          "remediation": "Define AI usage policy boundaries, approved providers, review steps, and retention expectations."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "control": "LOGG-2190",
+      "status": "warning",
+      "title": "Central Log Forwarding Not Configured",
+      "asset": "linux-host-01",
+      "description": "System logs appear local only with no evidence of forwarding to a central monitoring platform.",
+      "recommendation": "Forward auth and audit logs to the SIEM and validate retention."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "subdomains": [
+    "portal.demo.internal",
+    "vpn.demo.internal",
+    "mail.demo.internal",
+    "legacy.demo.internal"
+  ],
+  "emails": [
+    "soc@demo.internal",
+    "admin@demo.internal"
+  ],
+  "hosts": [
+    {"host": "portal.demo.internal", "ip": "10.10.20.15"},
+    {"host": "vpn.demo.internal", "ip": "10.10.20.20"},
+    {"host": "mail.demo.internal", "ip": "10.10.20.25"},
+    {"host": "legacy.demo.internal", "ip": "10.10.20.30"}
+  ],
+  "notes": "Passive recon sample captured for deterministic demo execution."
+}

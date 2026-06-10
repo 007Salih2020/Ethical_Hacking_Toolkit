@@ -1,0 +1,13 @@
+{
+  "subdomains": [
+    "portal.demo.internal",
+    "vpn.demo.internal",
+    "mail.demo.internal",
+    "legacy.demo.internal",
+    "api.demo.internal",
+    "devops.demo.internal"
+  ],
+  "sources": ["crtsh", "github", "dns"],
+  "asn": "AS65010",
+  "organization": "Demo Internal Services"
+}

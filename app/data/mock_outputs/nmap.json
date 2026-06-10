@@ -1,0 +1,44 @@
+{
+  "services": [
+    {
+      "host": "10.10.20.15",
+      "port": 443,
+      "protocol": "tcp",
+      "service": "https",
+      "product": "nginx",
+      "version": "1.18.0",
+      "banner": "nginx/1.18.0",
+      "tls_enabled": true
+    },
+    {
+      "host": "10.10.20.20",
+      "port": 3389,
+      "protocol": "tcp",
+      "service": "ms-wbt-server",
+      "product": "Microsoft Terminal Services",
+      "version": "10.0",
+      "banner": "Remote Desktop Services",
+      "tls_enabled": true
+    },
+    {
+      "host": "10.10.20.25",
+      "port": 25,
+      "protocol": "tcp",
+      "service": "smtp",
+      "product": "Postfix",
+      "version": "3.6",
+      "banner": "ESMTP Postfix",
+      "tls_enabled": true
+    },
+    {
+      "host": "10.10.20.30",
+      "port": 8443,
+      "protocol": "tcp",
+      "service": "https",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "banner": "Apache/2.4.49",
+      "tls_enabled": true
+    }
+  ]
+}

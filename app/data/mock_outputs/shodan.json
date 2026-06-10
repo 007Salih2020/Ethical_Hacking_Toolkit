@@ -1,0 +1,18 @@
+{
+  "matches": [
+    {
+      "ip_str": "10.10.20.20",
+      "ports": [3389],
+      "org": "Demo Internal Services",
+      "hostnames": ["vpn.demo.internal"],
+      "vulns": ["CVE-2019-0708"]
+    },
+    {
+      "ip_str": "10.10.20.30",
+      "ports": [8443],
+      "org": "Demo Internal Services",
+      "hostnames": ["legacy.demo.internal"],
+      "vulns": ["CVE-2021-41773"]
+    }
+  ]
+}

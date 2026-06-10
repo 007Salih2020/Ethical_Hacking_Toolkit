@@ -1,0 +1,1600 @@
+{
+  "target": "demo.internal",
+  "recon": {
+    "target": "demo.internal",
+    "objective": "Authorized defensive discovery and attack surface review.",
+    "requested_modules": [
+      "harvester",
+      "amass",
+      "nmap",
+      "shodan",
+      "censys"
+    ],
+    "executed_at": "2026-04-19T16:01:29.322862Z",
+    "tools": [
+      {
+        "tool_name": "theHarvester",
+        "mode": "simulated",
+        "command": [
+          "theHarvester",
+          "-d",
+          "demo.internal",
+          "-b",
+          "all"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.320534Z",
+        "completed_at": "2026-04-19T16:01:29.320534Z",
+        "metadata": {
+          "target": "demo.internal",
+          "reason": "demo_mode_or_tool_unavailable"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      },
+      {
+        "tool_name": "amass",
+        "mode": "simulated",
+        "command": [
+          "amass",
+          "enum",
+          "-passive",
+          "-d",
+          "demo.internal"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.321316Z",
+        "completed_at": "2026-04-19T16:01:29.321316Z",
+        "metadata": {
+          "target": "demo.internal",
+          "reason": "demo_mode_or_tool_unavailable"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      },
+      {
+        "tool_name": "nmap",
+        "mode": "simulated",
+        "command": [
+          "nmap",
+          "-sV",
+          "-Pn",
+          "-oG",
+          "-",
+          "demo.internal"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.321890Z",
+        "completed_at": "2026-04-19T16:01:29.321890Z",
+        "metadata": {
+          "target": "demo.internal",
+          "reason": "demo_mode_or_tool_unavailable"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      },
+      {
+        "tool_name": "shodan",
+        "mode": "simulated",
+        "command": [
+          "shodan",
+          "host",
+          "10.10.20.15"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.322358Z",
+        "completed_at": "2026-04-19T16:01:29.322358Z",
+        "metadata": {
+          "target": "10.10.20.15",
+          "reason": "demo_mode_or_api_unavailable"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      },
+      {
+        "tool_name": "censys",
+        "mode": "simulated",
+        "command": [
+          "censys",
+          "host",
+          "10.10.20.15"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.322787Z",
+        "completed_at": "2026-04-19T16:01:29.322787Z",
+        "metadata": {
+          "target": "10.10.20.15",
+          "reason": "demo_mode_or_api_unavailable"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      }
+    ],
+    "assets": [
+      {
+        "asset_type": "domain",
+        "primary_identifier": "demo.internal",
+        "ip_addresses": [
+          "10.10.20.15",
+          "10.10.20.20",
+          "10.10.20.25",
+          "10.10.20.30"
+        ],
+        "subdomains": [
+          "api.demo.internal",
+          "devops.demo.internal",
+          "legacy.demo.internal",
+          "mail.demo.internal",
+          "portal.demo.internal",
+          "vpn.demo.internal"
+        ],
+        "services": [
+          {
+            "host": "10.10.20.15",
+            "port": 443,
+            "protocol": "tcp",
+            "service": "https",
+            "product": "nginx",
+            "version": "1.18.0",
+            "banner": "nginx/1.18.0",
+            "tls_enabled": true,
+            "metadata": {}
+          },
+          {
+            "host": "10.10.20.20",
+            "port": 3389,
+            "protocol": "tcp",
+            "service": "ms-wbt-server",
+            "product": "Microsoft Terminal Services",
+            "version": "10.0",
+            "banner": "Remote Desktop Services",
+            "tls_enabled": true,
+            "metadata": {}
+          },
+          {
+            "host": "10.10.20.25",
+            "port": 25,
+            "protocol": "tcp",
+            "service": "smtp",
+            "product": "Postfix",
+            "version": "3.6",
+            "banner": "ESMTP Postfix",
+            "tls_enabled": true,
+            "metadata": {}
+          },
+          {
+            "host": "10.10.20.30",
+            "port": 8443,
+            "protocol": "tcp",
+            "service": "https",
+            "product": "Apache httpd",
+            "version": "2.4.49",
+            "banner": "Apache/2.4.49",
+            "tls_enabled": true,
+            "metadata": {}
+          }
+        ],
+        "metadata": {
+          "objective": "Authorized defensive discovery and attack surface review."
+        }
+      },
+      {
+        "asset_type": "host",
+        "primary_identifier": "legacy.demo.internal",
+        "ip_addresses": [
+          "10.10.20.30"
+        ],
+        "subdomains": [],
+        "services": [
+          {
+            "host": "10.10.20.30",
+            "port": 8443,
+            "protocol": "tcp",
+            "service": "https",
+            "product": "Apache httpd",
+            "version": "2.4.49",
+            "banner": "Apache/2.4.49",
+            "tls_enabled": true,
+            "metadata": {}
+          }
+        ],
+        "metadata": {}
+      },
+      {
+        "asset_type": "host",
+        "primary_identifier": "mail.demo.internal",
+        "ip_addresses": [
+          "10.10.20.25"
+        ],
+        "subdomains": [],
+        "services": [
+          {
+            "host": "10.10.20.25",
+            "port": 25,
+            "protocol": "tcp",
+            "service": "smtp",
+            "product": "Postfix",
+            "version": "3.6",
+            "banner": "ESMTP Postfix",
+            "tls_enabled": true,
+            "metadata": {}
+          }
+        ],
+        "metadata": {}
+      },
+      {
+        "asset_type": "host",
+        "primary_identifier": "portal.demo.internal",
+        "ip_addresses": [
+          "10.10.20.15"
+        ],
+        "subdomains": [],
+        "services": [
+          {
+            "host": "10.10.20.15",
+            "port": 443,
+            "protocol": "tcp",
+            "service": "https",
+            "product": "nginx",
+            "version": "1.18.0",
+            "banner": "nginx/1.18.0",
+            "tls_enabled": true,
+            "metadata": {}
+          }
+        ],
+        "metadata": {}
+      },
+      {
+        "asset_type": "host",
+        "primary_identifier": "vpn.demo.internal",
+        "ip_addresses": [
+          "10.10.20.20"
+        ],
+        "subdomains": [],
+        "services": [
+          {
+            "host": "10.10.20.20",
+            "port": 3389,
+            "protocol": "tcp",
+            "service": "ms-wbt-server",
+            "product": "Microsoft Terminal Services",
+            "version": "10.0",
+            "banner": "Remote Desktop Services",
+            "tls_enabled": true,
+            "metadata": {}
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "services": [
+      {
+        "host": "10.10.20.15",
+        "port": 443,
+        "protocol": "tcp",
+        "service": "https",
+        "product": "nginx",
+        "version": "1.18.0",
+        "banner": "nginx/1.18.0",
+        "tls_enabled": true,
+        "metadata": {}
+      },
+      {
+        "host": "10.10.20.20",
+        "port": 3389,
+        "protocol": "tcp",
+        "service": "ms-wbt-server",
+        "product": "Microsoft Terminal Services",
+        "version": "10.0",
+        "banner": "Remote Desktop Services",
+        "tls_enabled": true,
+        "metadata": {}
+      },
+      {
+        "host": "10.10.20.25",
+        "port": 25,
+        "protocol": "tcp",
+        "service": "smtp",
+        "product": "Postfix",
+        "version": "3.6",
+        "banner": "ESMTP Postfix",
+        "tls_enabled": true,
+        "metadata": {}
+      },
+      {
+        "host": "10.10.20.30",
+        "port": 8443,
+        "protocol": "tcp",
+        "service": "https",
+        "product": "Apache httpd",
+        "version": "2.4.49",
+        "banner": "Apache/2.4.49",
+        "tls_enabled": true,
+        "metadata": {}
+      }
+    ],
+    "summary": "Recon completed for demo.internal. Identified 6 subdomains, 4 IPs, and 4 observed services.",
+    "ai_recommendations": [
+      "harvester",
+      "amass",
+      "nmap",
+      "shodan",
+      "censys"
+    ]
+  },
+  "assessment": {
+    "target": "demo.internal",
+    "scan_type": "full",
+    "executed_at": "2026-04-19T16:01:29.325438Z",
+    "tools": [
+      {
+        "tool_name": "nmap",
+        "mode": "simulated",
+        "command": [
+          "nmap",
+          "-sV",
+          "-Pn",
+          "-oG",
+          "-",
+          "demo.internal"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.323915Z",
+        "completed_at": "2026-04-19T16:01:29.323915Z",
+        "metadata": {
+          "target": "demo.internal",
+          "reason": "demo_mode_or_tool_unavailable"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      },
+      {
+        "tool_name": "nuclei",
+        "mode": "simulated",
+        "command": [
+          "nuclei",
+          "-u",
+          "demo.internal",
+          "-jsonl",
+          "-silent"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.324295Z",
+        "completed_at": "2026-04-19T16:01:29.324295Z",
+        "metadata": {
+          "target": "demo.internal",
+          "reason": "demo_mode_or_tool_unavailable"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      },
+      {
+        "tool_name": "zap",
+        "mode": "simulated",
+        "command": [
+          "zap-api",
+          "demo.internal"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.324737Z",
+        "completed_at": "2026-04-19T16:01:29.324737Z",
+        "metadata": {
+          "target": "demo.internal",
+          "reason": "demo_mode_enabled"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      },
+      {
+        "tool_name": "lynis",
+        "mode": "simulated",
+        "command": [
+          "lynis",
+          "audit",
+          "system",
+          "--quick",
+          "--quiet"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.325032Z",
+        "completed_at": "2026-04-19T16:01:29.325032Z",
+        "metadata": {
+          "target": "demo.internal",
+          "reason": "demo_mode_tool_missing_or_nonlocal_target"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      },
+      {
+        "tool_name": "checkov",
+        "mode": "simulated",
+        "command": [
+          "checkov",
+          "--directory",
+          "demo.internal"
+        ],
+        "success": true,
+        "started_at": "2026-04-19T16:01:29.325277Z",
+        "completed_at": "2026-04-19T16:01:29.325277Z",
+        "metadata": {
+          "target": "demo.internal",
+          "reason": "demo_mode_tool_missing_or_path_absent"
+        },
+        "stdout_excerpt": "",
+        "stderr_excerpt": ""
+      }
+    ],
+    "findings": [
+      {
+        "finding_id": "FND-0001",
+        "title": "Exposed Remote Desktop Service",
+        "severity": "high",
+        "category": "network",
+        "affected_asset": "10.10.20.20:3389",
+        "description": "Remote Desktop exposure increases the likelihood of credential attack and lateral movement if not strictly restricted.",
+        "evidence": [
+          {
+            "source": "nmap",
+            "description": "Detected open remote administration service.",
+            "raw": {
+              "host": "10.10.20.20",
+              "port": 3389,
+              "protocol": "tcp",
+              "service": "ms-wbt-server",
+              "product": "Microsoft Terminal Services",
+              "version": "10.0",
+              "banner": "Remote Desktop Services",
+              "tls_enabled": true
+            }
+          }
+        ],
+        "recommendation": "Restrict exposure, patch the affected service, validate configuration hardening, and confirm corrective action with rescanning.",
+        "source_tools": [
+          "nmap"
+        ],
+        "cves": [],
+        "references": [
+          "https://attack.mitre.org/techniques/T1021/001/"
+        ],
+        "tags": [
+          "rdp",
+          "remote administration",
+          "external exposure"
+        ],
+        "compliance_mappings": [
+          {
+            "framework": "iso27001",
+            "control_id": "A.8.20",
+            "control_title": "Network security",
+            "status": "Fail",
+            "rationale": "Remote administration exposure increases attack surface and should be restricted to managed pathways.",
+            "remediation": "Restrict remote administration to VPN or bastion access, enforce MFA, and segment management planes.",
+            "evidence_links": [
+              "FND-0001",
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "AC-17",
+            "control_title": "Remote Access",
+            "status": "Fail",
+            "rationale": "Remote access controls are not sufficiently constrained for the observed exposure.",
+            "remediation": "Implement approved remote access paths, strong authentication, and session monitoring.",
+            "evidence_links": [
+              "FND-0001",
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 12",
+            "control_title": "Network Infrastructure Management",
+            "status": "Partial",
+            "rationale": "Management interfaces should be controlled and continuously reviewed.",
+            "remediation": "Inventory exposed services and remove unnecessary external reachability.",
+            "evidence_links": [
+              "FND-0001",
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "mitre",
+            "control_id": "T1021.001",
+            "control_title": "Remote Services: Remote Desktop Protocol",
+            "status": "Not Assessed",
+            "rationale": "Observed exposure aligns with a common attacker pathway for interactive remote access.",
+            "remediation": "Monitor, restrict, and harden remote service access.",
+            "evidence_links": [
+              "FND-0001",
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          }
+        ],
+        "mitre_techniques": [
+          "T1021.001"
+        ],
+        "threat_context": {
+          "exposure_category": "External remote access exposure",
+          "narrative": "An attacker could target exposed remote administration to gain an authenticated foothold.",
+          "business_impact": "Potential impact includes unauthorized access, regulatory exposure, and loss of stakeholder confidence.",
+          "likely_attack_path": [
+            "Identify exposed remote service",
+            "Attempt credential access",
+            "Establish interactive access"
+          ],
+          "probable_techniques": [
+            "T1021.001"
+          ],
+          "cve_context": [],
+          "remediation_priority": "High within the next change window.",
+          "ai_generated": true
+        },
+        "confidence": 0.8,
+        "risk_score": 100.0
+      },
+      {
+        "finding_id": "FND-0007",
+        "title": "Security Group Allows RDP From Internet",
+        "severity": "critical",
+        "category": "config",
+        "affected_asset": "iac/main.tf",
+        "description": "Terraform security group permits 3389/tcp from 0.0.0.0/0.",
+        "evidence": [
+          {
+            "source": "checkov",
+            "description": "checkov reported the issue.",
+            "raw": {
+              "check_id": "CKV_AWS_24",
+              "title": "Security Group Allows RDP From Internet",
+              "severity": "critical",
+              "asset": "iac/main.tf",
+              "description": "Terraform security group permits 3389/tcp from 0.0.0.0/0.",
+              "recommendation": "Restrict ingress to approved admin ranges or remove the rule."
+            }
+          }
+        ],
+        "recommendation": "Restrict exposure, patch the affected service, validate configuration hardening, and confirm corrective action with rescanning.",
+        "source_tools": [
+          "checkov"
+        ],
+        "cves": [],
+        "references": [],
+        "tags": [
+          "rdp",
+          "iac"
+        ],
+        "compliance_mappings": [
+          {
+            "framework": "iso27001",
+            "control_id": "A.8.20",
+            "control_title": "Network security",
+            "status": "Fail",
+            "rationale": "Remote administration exposure increases attack surface and should be restricted to managed pathways.",
+            "remediation": "Restrict remote administration to VPN or bastion access, enforce MFA, and segment management planes.",
+            "evidence_links": [
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "AC-17",
+            "control_title": "Remote Access",
+            "status": "Fail",
+            "rationale": "Remote access controls are not sufficiently constrained for the observed exposure.",
+            "remediation": "Implement approved remote access paths, strong authentication, and session monitoring.",
+            "evidence_links": [
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 12",
+            "control_title": "Network Infrastructure Management",
+            "status": "Partial",
+            "rationale": "Management interfaces should be controlled and continuously reviewed.",
+            "remediation": "Inventory exposed services and remove unnecessary external reachability.",
+            "evidence_links": [
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "mitre",
+            "control_id": "T1021.001",
+            "control_title": "Remote Services: Remote Desktop Protocol",
+            "status": "Not Assessed",
+            "rationale": "Observed exposure aligns with a common attacker pathway for interactive remote access.",
+            "remediation": "Monitor, restrict, and harden remote service access.",
+            "evidence_links": [
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "iso27001",
+            "control_id": "A.8.20",
+            "control_title": "Network security",
+            "status": "Fail",
+            "rationale": "The infrastructure definition allows excessive inbound access.",
+            "remediation": "Limit ingress rules to approved administrative ranges and formal change control.",
+            "evidence_links": [
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "SC-7",
+            "control_title": "Boundary Protection",
+            "status": "Fail",
+            "rationale": "Boundary protection is weakened by overly broad network access in infrastructure code.",
+            "remediation": "Apply least-privilege network policies and enforce IaC checks before deployment.",
+            "evidence_links": [
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 4",
+            "control_title": "Secure Configuration of Enterprise Assets and Software",
+            "status": "Fail",
+            "rationale": "IaC baselines are not preventing insecure network exposure.",
+            "remediation": "Add blocking policy checks for wide-open ingress rules.",
+            "evidence_links": [
+              "FND-0007"
+            ],
+            "mapping_confidence": 0.8
+          }
+        ],
+        "mitre_techniques": [
+          "T1021.001"
+        ],
+        "threat_context": {
+          "exposure_category": "External remote access exposure",
+          "narrative": "The issue increases the chance of unauthorized access, service compromise, or reduced detection fidelity.",
+          "business_impact": "Potential impact includes unauthorized access, regulatory exposure, and loss of stakeholder confidence.",
+          "likely_attack_path": [
+            "Enumerate service",
+            "Exploit weakness",
+            "Expand access"
+          ],
+          "probable_techniques": [],
+          "cve_context": [
+            "CVE-2019-0708"
+          ],
+          "remediation_priority": "High within the next change window.",
+          "ai_generated": true
+        },
+        "confidence": 0.8,
+        "risk_score": 100.0
+      },
+      {
+        "finding_id": "FND-0002",
+        "title": "Weak TLS Cipher Suite Support",
+        "severity": "high",
+        "category": "web",
+        "affected_asset": "https://portal.demo.internal",
+        "description": "Server supports TLS 1.0 and weak ciphers that do not meet a hardened enterprise baseline.",
+        "evidence": [
+          {
+            "source": "nuclei",
+            "description": "nuclei identified the issue.",
+            "raw": {
+              "title": "Weak TLS Cipher Suite Support",
+              "severity": "high",
+              "asset": "https://portal.demo.internal",
+              "description": "Server supports TLS 1.0 and weak ciphers that do not meet a hardened enterprise baseline.",
+              "references": [
+                "https://owasp.org/www-project-top-ten/"
+              ],
+              "cves": [],
+              "tags": [
+                "tls",
+                "web",
+                "encryption"
+              ]
+            }
+          }
+        ],
+        "recommendation": "Restrict exposure, patch the affected service, validate configuration hardening, and confirm corrective action with rescanning.",
+        "source_tools": [
+          "nuclei"
+        ],
+        "cves": [],
+        "references": [
+          "https://owasp.org/www-project-top-ten/"
+        ],
+        "tags": [
+          "tls",
+          "web",
+          "encryption"
+        ],
+        "compliance_mappings": [
+          {
+            "framework": "iso27001",
+            "control_id": "A.8.24",
+            "control_title": "Use of cryptography",
+            "status": "Fail",
+            "rationale": "Weak cryptographic configuration reduces the effectiveness of data-in-transit protection.",
+            "remediation": "Disable weak protocols and ciphers, enforce TLS 1.2+, and validate the change with rescanning.",
+            "evidence_links": [
+              "FND-0002"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "SC-13",
+            "control_title": "Cryptographic Protection",
+            "status": "Fail",
+            "rationale": "The service does not demonstrate adequate transport-layer cryptographic strength.",
+            "remediation": "Update the server policy to approved cryptographic standards and rotate certificates if needed.",
+            "evidence_links": [
+              "FND-0002"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 3",
+            "control_title": "Data Protection",
+            "status": "Partial",
+            "rationale": "Sensitive network communications require stronger encryption controls.",
+            "remediation": "Apply hardened TLS baselines and verify with configuration tests.",
+            "evidence_links": [
+              "FND-0002"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "mitre",
+            "control_id": "T1190",
+            "control_title": "Exploit Public-Facing Application",
+            "status": "Not Assessed",
+            "rationale": "Weak transport controls increase the likelihood of interception or exploitation around public-facing assets.",
+            "remediation": "Harden the public-facing application stack and monitor for exploitation attempts.",
+            "evidence_links": [
+              "FND-0002",
+              "FND-0003"
+            ],
+            "mapping_confidence": 0.8
+          }
+        ],
+        "mitre_techniques": [
+          "T1190"
+        ],
+        "threat_context": {
+          "exposure_category": "Transport security weakness",
+          "narrative": "Weak transport security lowers the barrier for interception and exploitation of public-facing traffic.",
+          "business_impact": "Potential impact includes unauthorized access, regulatory exposure, and loss of stakeholder confidence.",
+          "likely_attack_path": [
+            "Enumerate public-facing service",
+            "Exploit weak or outdated application surface",
+            "Pivot to internal assets"
+          ],
+          "probable_techniques": [
+            "T1190"
+          ],
+          "cve_context": [],
+          "remediation_priority": "High within the next change window.",
+          "ai_generated": true
+        },
+        "confidence": 0.8,
+        "risk_score": 86.0
+      },
+      {
+        "finding_id": "FND-0006",
+        "title": "Central Log Forwarding Not Configured",
+        "severity": "high",
+        "category": "logging",
+        "affected_asset": "linux-host-01",
+        "description": "System logs appear local only with no evidence of forwarding to a central monitoring platform.",
+        "evidence": [
+          {
+            "source": "lynis",
+            "description": "lynis reported the issue.",
+            "raw": {
+              "control": "LOGG-2190",
+              "status": "warning",
+              "title": "Central Log Forwarding Not Configured",
+              "asset": "linux-host-01",
+              "description": "System logs appear local only with no evidence of forwarding to a central monitoring platform.",
+              "recommendation": "Forward auth and audit logs to the SIEM and validate retention."
+            }
+          }
+        ],
+        "recommendation": "Restrict exposure, patch the affected service, validate configuration hardening, and confirm corrective action with rescanning.",
+        "source_tools": [
+          "lynis"
+        ],
+        "cves": [],
+        "references": [],
+        "tags": [
+          "logging"
+        ],
+        "compliance_mappings": [
+          {
+            "framework": "iso27001",
+            "control_id": "A.12.4",
+            "control_title": "Logging and monitoring (ISO/IEC 27001:2013)",
+            "status": "Fail",
+            "rationale": "Security-relevant logs are not collected or forwarded with sufficient rigor for monitoring and investigation.",
+            "remediation": "Enable centralized security logging, validate coverage, and retain evidence of log review.",
+            "evidence_links": [
+              "FND-0006",
+              "FND-0008"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "AU-6",
+            "control_title": "Audit Record Review, Analysis, and Reporting",
+            "status": "Fail",
+            "rationale": "Detection and review capability is weakened by missing or incomplete telemetry.",
+            "remediation": "Define log review ownership, centralize audit data, and validate alert coverage.",
+            "evidence_links": [
+              "FND-0006",
+              "FND-0008"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 8",
+            "control_title": "Audit Log Management",
+            "status": "Fail",
+            "rationale": "Log collection and retention do not meet expected defensive monitoring practices.",
+            "remediation": "Enable comprehensive audit logging and forward events to the monitoring platform.",
+            "evidence_links": [
+              "FND-0006",
+              "FND-0008"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "mitre",
+            "control_id": "T1562",
+            "control_title": "Impair Defenses",
+            "status": "Not Assessed",
+            "rationale": "Weak monitoring increases the chance that attacker activity will proceed undetected.",
+            "remediation": "Close telemetry gaps and validate detection efficacy against high-risk scenarios.",
+            "evidence_links": [
+              "FND-0006",
+              "FND-0008"
+            ],
+            "mapping_confidence": 0.8
+          }
+        ],
+        "mitre_techniques": [
+          "T1562"
+        ],
+        "threat_context": {
+          "exposure_category": "Detection and monitoring gap",
+          "narrative": "Monitoring gaps can delay detection and increase dwell time during an incident.",
+          "business_impact": "Potential impact includes unauthorized access, regulatory exposure, and loss of stakeholder confidence.",
+          "likely_attack_path": [
+            "Compromise asset",
+            "Operate with reduced detection",
+            "Delay incident response"
+          ],
+          "probable_techniques": [
+            "T1562"
+          ],
+          "cve_context": [],
+          "remediation_priority": "High within the next change window.",
+          "ai_generated": true
+        },
+        "confidence": 0.8,
+        "risk_score": 85.0
+      },
+      {
+        "finding_id": "FND-0008",
+        "title": "Load Balancer Access Logging Disabled",
+        "severity": "high",
+        "category": "logging",
+        "affected_asset": "iac/alb.tf",
+        "description": "Application Load Balancer access logging is not enabled.",
+        "evidence": [
+          {
+            "source": "checkov",
+            "description": "checkov reported the issue.",
+            "raw": {
+              "check_id": "CKV_AWS_158",
+              "title": "Load Balancer Access Logging Disabled",
+              "severity": "high",
+              "asset": "iac/alb.tf",
+              "description": "Application Load Balancer access logging is not enabled.",
+              "recommendation": "Enable access logging and central retention for monitoring and investigations."
+            }
+          }
+        ],
+        "recommendation": "Restrict exposure, patch the affected service, validate configuration hardening, and confirm corrective action with rescanning.",
+        "source_tools": [
+          "checkov"
+        ],
+        "cves": [],
+        "references": [],
+        "tags": [
+          "logging"
+        ],
+        "compliance_mappings": [
+          {
+            "framework": "iso27001",
+            "control_id": "A.12.4",
+            "control_title": "Logging and monitoring (ISO/IEC 27001:2013)",
+            "status": "Fail",
+            "rationale": "Security-relevant logs are not collected or forwarded with sufficient rigor for monitoring and investigation.",
+            "remediation": "Enable centralized security logging, validate coverage, and retain evidence of log review.",
+            "evidence_links": [
+              "FND-0008"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "AU-6",
+            "control_title": "Audit Record Review, Analysis, and Reporting",
+            "status": "Fail",
+            "rationale": "Detection and review capability is weakened by missing or incomplete telemetry.",
+            "remediation": "Define log review ownership, centralize audit data, and validate alert coverage.",
+            "evidence_links": [
+              "FND-0008"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 8",
+            "control_title": "Audit Log Management",
+            "status": "Fail",
+            "rationale": "Log collection and retention do not meet expected defensive monitoring practices.",
+            "remediation": "Enable comprehensive audit logging and forward events to the monitoring platform.",
+            "evidence_links": [
+              "FND-0008"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "mitre",
+            "control_id": "T1562",
+            "control_title": "Impair Defenses",
+            "status": "Not Assessed",
+            "rationale": "Weak monitoring increases the chance that attacker activity will proceed undetected.",
+            "remediation": "Close telemetry gaps and validate detection efficacy against high-risk scenarios.",
+            "evidence_links": [
+              "FND-0008"
+            ],
+            "mapping_confidence": 0.8
+          }
+        ],
+        "mitre_techniques": [
+          "T1562"
+        ],
+        "threat_context": {
+          "exposure_category": "Detection and monitoring gap",
+          "narrative": "Monitoring gaps can delay detection and increase dwell time during an incident.",
+          "business_impact": "Potential impact includes unauthorized access, regulatory exposure, and loss of stakeholder confidence.",
+          "likely_attack_path": [
+            "Compromise asset",
+            "Operate with reduced detection",
+            "Delay incident response"
+          ],
+          "probable_techniques": [
+            "T1562"
+          ],
+          "cve_context": [],
+          "remediation_priority": "High within the next change window.",
+          "ai_generated": true
+        },
+        "confidence": 0.8,
+        "risk_score": 85.0
+      },
+      {
+        "finding_id": "FND-0003",
+        "title": "Outdated Apache HTTP Server Banner",
+        "severity": "medium",
+        "category": "patching",
+        "affected_asset": "https://legacy.demo.internal",
+        "description": "Banner suggests Apache 2.4.49, which is associated with known public vulnerabilities.",
+        "evidence": [
+          {
+            "source": "nuclei",
+            "description": "nuclei identified the issue.",
+            "raw": {
+              "title": "Outdated Apache HTTP Server Banner",
+              "severity": "medium",
+              "asset": "https://legacy.demo.internal",
+              "description": "Banner suggests Apache 2.4.49, which is associated with known public vulnerabilities.",
+              "references": [
+                "https://nvd.nist.gov/vuln/detail/CVE-2021-41773"
+              ],
+              "cves": [
+                "CVE-2021-41773"
+              ],
+              "tags": [
+                "apache",
+                "cve",
+                "outdated software"
+              ]
+            }
+          }
+        ],
+        "recommendation": "Restrict exposure, patch the affected service, validate configuration hardening, and confirm corrective action with rescanning.",
+        "source_tools": [
+          "nuclei"
+        ],
+        "cves": [
+          "CVE-2021-41773"
+        ],
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2021-41773"
+        ],
+        "tags": [
+          "apache",
+          "cve",
+          "outdated software"
+        ],
+        "compliance_mappings": [
+          {
+            "framework": "iso27001",
+            "control_id": "A.8.8",
+            "control_title": "Management of technical vulnerabilities",
+            "status": "Fail",
+            "rationale": "Version evidence suggests patching and technical vulnerability management are not current.",
+            "remediation": "Patch or replace the affected service and document validation in the vulnerability management process.",
+            "evidence_links": [
+              "FND-0003"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "SI-2",
+            "control_title": "Flaw Remediation",
+            "status": "Fail",
+            "rationale": "The observed version indicates delayed remediation of known security flaws.",
+            "remediation": "Apply vendor-supported versions and track remediation completion through change control.",
+            "evidence_links": [
+              "FND-0003"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 7",
+            "control_title": "Continuous Vulnerability Management",
+            "status": "Fail",
+            "rationale": "Exposure of outdated software indicates patch governance needs improvement.",
+            "remediation": "Add the asset to patch cadence reporting and verify closure with rescanning.",
+            "evidence_links": [
+              "FND-0003"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "mitre",
+            "control_id": "T1190",
+            "control_title": "Exploit Public-Facing Application",
+            "status": "Not Assessed",
+            "rationale": "Outdated public-facing software is a common entry vector for exploitation.",
+            "remediation": "Reduce external exposure until patching is completed.",
+            "evidence_links": [
+              "FND-0003"
+            ],
+            "mapping_confidence": 0.8
+          }
+        ],
+        "mitre_techniques": [
+          "T1190"
+        ],
+        "threat_context": {
+          "exposure_category": "Patch and vulnerability management gap",
+          "narrative": "The issue increases the chance of unauthorized access, service compromise, or reduced detection fidelity.",
+          "business_impact": "The issue degrades defensive posture and should be addressed before broader production deployment.",
+          "likely_attack_path": [
+            "Enumerate public-facing service",
+            "Exploit weak or outdated application surface",
+            "Pivot to internal assets"
+          ],
+          "probable_techniques": [
+            "T1190"
+          ],
+          "cve_context": [
+            "CVE-2021-41773"
+          ],
+          "remediation_priority": "High within the next change window.",
+          "ai_generated": true
+        },
+        "confidence": 0.8,
+        "risk_score": 71.0
+      },
+      {
+        "finding_id": "FND-0004",
+        "title": "Missing Content Security Policy Header",
+        "severity": "medium",
+        "category": "web",
+        "affected_asset": "https://portal.demo.internal",
+        "description": "The site does not set a Content-Security-Policy header.",
+        "evidence": [
+          {
+            "source": "zap",
+            "description": "ZAP alert record.",
+            "raw": {
+              "alert": "Missing Content Security Policy Header",
+              "risk": "Medium",
+              "confidence": "High",
+              "url": "https://portal.demo.internal",
+              "description": "The site does not set a Content-Security-Policy header."
+            }
+          }
+        ],
+        "recommendation": "Restrict exposure, patch the affected service, validate configuration hardening, and confirm corrective action with rescanning.",
+        "source_tools": [
+          "zap"
+        ],
+        "cves": [],
+        "references": [],
+        "tags": [
+          "security headers",
+          "web hardening"
+        ],
+        "compliance_mappings": [
+          {
+            "framework": "iso27001",
+            "control_id": "A.8.28",
+            "control_title": "Secure coding",
+            "status": "Partial",
+            "rationale": "The web application is missing basic defensive hardening controls.",
+            "remediation": "Apply security headers such as CSP, HSTS, X-Content-Type-Options, and frame protections.",
+            "evidence_links": [
+              "FND-0004",
+              "FND-0005"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "SI-10",
+            "control_title": "Information Input Validation",
+            "status": "Partial",
+            "rationale": "Observed hardening gaps indicate incomplete secure application protection controls.",
+            "remediation": "Harden the web tier baseline and validate through application security testing.",
+            "evidence_links": [
+              "FND-0004",
+              "FND-0005"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 16",
+            "control_title": "Application Software Security",
+            "status": "Partial",
+            "rationale": "The application stack is missing standard hardening measures.",
+            "remediation": "Adopt a secure web baseline and test header enforcement in CI/CD.",
+            "evidence_links": [
+              "FND-0004",
+              "FND-0005"
+            ],
+            "mapping_confidence": 0.8
+          }
+        ],
+        "mitre_techniques": [
+          "T1190"
+        ],
+        "threat_context": {
+          "exposure_category": "General security exposure",
+          "narrative": "The issue increases the chance of unauthorized access, service compromise, or reduced detection fidelity.",
+          "business_impact": "The issue degrades defensive posture and should be addressed before broader production deployment.",
+          "likely_attack_path": [
+            "Enumerate service",
+            "Exploit weakness",
+            "Expand access"
+          ],
+          "probable_techniques": [
+            "T1190"
+          ],
+          "cve_context": [],
+          "remediation_priority": "High within the next change window.",
+          "ai_generated": true
+        },
+        "confidence": 0.8,
+        "risk_score": 60.0
+      },
+      {
+        "finding_id": "FND-0005",
+        "title": "Missing X-Frame-Options Header",
+        "severity": "medium",
+        "category": "web",
+        "affected_asset": "https://portal.demo.internal",
+        "description": "The site does not set an X-Frame-Options header.",
+        "evidence": [
+          {
+            "source": "zap",
+            "description": "ZAP alert record.",
+            "raw": {
+              "alert": "Missing X-Frame-Options Header",
+              "risk": "Medium",
+              "confidence": "High",
+              "url": "https://portal.demo.internal",
+              "description": "The site does not set an X-Frame-Options header."
+            }
+          }
+        ],
+        "recommendation": "Restrict exposure, patch the affected service, validate configuration hardening, and confirm corrective action with rescanning.",
+        "source_tools": [
+          "zap"
+        ],
+        "cves": [],
+        "references": [],
+        "tags": [
+          "security headers",
+          "web hardening"
+        ],
+        "compliance_mappings": [
+          {
+            "framework": "iso27001",
+            "control_id": "A.8.28",
+            "control_title": "Secure coding",
+            "status": "Partial",
+            "rationale": "The web application is missing basic defensive hardening controls.",
+            "remediation": "Apply security headers such as CSP, HSTS, X-Content-Type-Options, and frame protections.",
+            "evidence_links": [
+              "FND-0005"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "nist80053",
+            "control_id": "SI-10",
+            "control_title": "Information Input Validation",
+            "status": "Partial",
+            "rationale": "Observed hardening gaps indicate incomplete secure application protection controls.",
+            "remediation": "Harden the web tier baseline and validate through application security testing.",
+            "evidence_links": [
+              "FND-0005"
+            ],
+            "mapping_confidence": 0.8
+          },
+          {
+            "framework": "cis",
+            "control_id": "CIS Control 16",
+            "control_title": "Application Software Security",
+            "status": "Partial",
+            "rationale": "The application stack is missing standard hardening measures.",
+            "remediation": "Adopt a secure web baseline and test header enforcement in CI/CD.",
+            "evidence_links": [
+              "FND-0005"
+            ],
+            "mapping_confidence": 0.8
+          }
+        ],
+        "mitre_techniques": [
+          "T1190"
+        ],
+        "threat_context": {
+          "exposure_category": "General security exposure",
+          "narrative": "The issue increases the chance of unauthorized access, service compromise, or reduced detection fidelity.",
+          "business_impact": "The issue degrades defensive posture and should be addressed before broader production deployment.",
+          "likely_attack_path": [
+            "Enumerate service",
+            "Exploit weakness",
+            "Expand access"
+          ],
+          "probable_techniques": [
+            "T1190"
+          ],
+          "cve_context": [],
+          "remediation_priority": "High within the next change window.",
+          "ai_generated": true
+        },
+        "confidence": 0.8,
+        "risk_score": 60.0
+      }
+    ],
+    "summary": "Assessment completed for demo.internal with 8 normalized findings. Highest risk score: 100.0"
+  },
+  "compliance": {
+    "framework": "all",
+    "control_results": [
+      {
+        "framework": "cis",
+        "control_id": "CIS Control 12",
+        "control_title": "Network Infrastructure Management",
+        "status": "Partial",
+        "rationale": "Management interfaces should be controlled and continuously reviewed.",
+        "remediation": "Inventory exposed services and remove unnecessary external reachability.",
+        "evidence_links": [
+          "FND-0001",
+          "FND-0007"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "cis",
+        "control_id": "CIS Control 16",
+        "control_title": "Application Software Security",
+        "status": "Partial",
+        "rationale": "The application stack is missing standard hardening measures.",
+        "remediation": "Adopt a secure web baseline and test header enforcement in CI/CD.",
+        "evidence_links": [
+          "FND-0004",
+          "FND-0005"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "cis",
+        "control_id": "CIS Control 3",
+        "control_title": "Data Protection",
+        "status": "Partial",
+        "rationale": "Sensitive network communications require stronger encryption controls.",
+        "remediation": "Apply hardened TLS baselines and verify with configuration tests.",
+        "evidence_links": [
+          "FND-0002"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "cis",
+        "control_id": "CIS Control 4",
+        "control_title": "Secure Configuration of Enterprise Assets and Software",
+        "status": "Fail",
+        "rationale": "IaC baselines are not preventing insecure network exposure.",
+        "remediation": "Add blocking policy checks for wide-open ingress rules.",
+        "evidence_links": [
+          "FND-0007"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "cis",
+        "control_id": "CIS Control 7",
+        "control_title": "Continuous Vulnerability Management",
+        "status": "Fail",
+        "rationale": "Exposure of outdated software indicates patch governance needs improvement.",
+        "remediation": "Add the asset to patch cadence reporting and verify closure with rescanning.",
+        "evidence_links": [
+          "FND-0003"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "cis",
+        "control_id": "CIS Control 8",
+        "control_title": "Audit Log Management",
+        "status": "Fail",
+        "rationale": "Log collection and retention do not meet expected defensive monitoring practices.",
+        "remediation": "Enable comprehensive audit logging and forward events to the monitoring platform.",
+        "evidence_links": [
+          "FND-0006",
+          "FND-0008"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "iso27001",
+        "control_id": "A.12.4",
+        "control_title": "Logging and monitoring (ISO/IEC 27001:2013)",
+        "status": "Fail",
+        "rationale": "Security-relevant logs are not collected or forwarded with sufficient rigor for monitoring and investigation.",
+        "remediation": "Enable centralized security logging, validate coverage, and retain evidence of log review.",
+        "evidence_links": [
+          "FND-0006",
+          "FND-0008"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "iso27001",
+        "control_id": "A.8.20",
+        "control_title": "Network security",
+        "status": "Fail",
+        "rationale": "Remote administration exposure increases attack surface and should be restricted to managed pathways.",
+        "remediation": "Restrict remote administration to VPN or bastion access, enforce MFA, and segment management planes.",
+        "evidence_links": [
+          "FND-0001",
+          "FND-0007"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "iso27001",
+        "control_id": "A.8.24",
+        "control_title": "Use of cryptography",
+        "status": "Fail",
+        "rationale": "Weak cryptographic configuration reduces the effectiveness of data-in-transit protection.",
+        "remediation": "Disable weak protocols and ciphers, enforce TLS 1.2+, and validate the change with rescanning.",
+        "evidence_links": [
+          "FND-0002"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "iso27001",
+        "control_id": "A.8.28",
+        "control_title": "Secure coding",
+        "status": "Partial",
+        "rationale": "The web application is missing basic defensive hardening controls.",
+        "remediation": "Apply security headers such as CSP, HSTS, X-Content-Type-Options, and frame protections.",
+        "evidence_links": [
+          "FND-0004",
+          "FND-0005"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "iso27001",
+        "control_id": "A.8.8",
+        "control_title": "Management of technical vulnerabilities",
+        "status": "Fail",
+        "rationale": "Version evidence suggests patching and technical vulnerability management are not current.",
+        "remediation": "Patch or replace the affected service and document validation in the vulnerability management process.",
+        "evidence_links": [
+          "FND-0003"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "mitre",
+        "control_id": "T1021.001",
+        "control_title": "Remote Services: Remote Desktop Protocol",
+        "status": "Not Assessed",
+        "rationale": "Observed exposure aligns with a common attacker pathway for interactive remote access.",
+        "remediation": "Monitor, restrict, and harden remote service access.",
+        "evidence_links": [
+          "FND-0001",
+          "FND-0007"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "mitre",
+        "control_id": "T1190",
+        "control_title": "Exploit Public-Facing Application",
+        "status": "Not Assessed",
+        "rationale": "Weak transport controls increase the likelihood of interception or exploitation around public-facing assets.",
+        "remediation": "Harden the public-facing application stack and monitor for exploitation attempts.",
+        "evidence_links": [
+          "FND-0002",
+          "FND-0003"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "mitre",
+        "control_id": "T1562",
+        "control_title": "Impair Defenses",
+        "status": "Not Assessed",
+        "rationale": "Weak monitoring increases the chance that attacker activity will proceed undetected.",
+        "remediation": "Close telemetry gaps and validate detection efficacy against high-risk scenarios.",
+        "evidence_links": [
+          "FND-0006",
+          "FND-0008"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "nist80053",
+        "control_id": "AC-17",
+        "control_title": "Remote Access",
+        "status": "Fail",
+        "rationale": "Remote access controls are not sufficiently constrained for the observed exposure.",
+        "remediation": "Implement approved remote access paths, strong authentication, and session monitoring.",
+        "evidence_links": [
+          "FND-0001",
+          "FND-0007"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "nist80053",
+        "control_id": "AU-6",
+        "control_title": "Audit Record Review, Analysis, and Reporting",
+        "status": "Fail",
+        "rationale": "Detection and review capability is weakened by missing or incomplete telemetry.",
+        "remediation": "Define log review ownership, centralize audit data, and validate alert coverage.",
+        "evidence_links": [
+          "FND-0006",
+          "FND-0008"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "nist80053",
+        "control_id": "SC-13",
+        "control_title": "Cryptographic Protection",
+        "status": "Fail",
+        "rationale": "The service does not demonstrate adequate transport-layer cryptographic strength.",
+        "remediation": "Update the server policy to approved cryptographic standards and rotate certificates if needed.",
+        "evidence_links": [
+          "FND-0002"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "nist80053",
+        "control_id": "SC-7",
+        "control_title": "Boundary Protection",
+        "status": "Fail",
+        "rationale": "Boundary protection is weakened by overly broad network access in infrastructure code.",
+        "remediation": "Apply least-privilege network policies and enforce IaC checks before deployment.",
+        "evidence_links": [
+          "FND-0007"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "nist80053",
+        "control_id": "SI-10",
+        "control_title": "Information Input Validation",
+        "status": "Partial",
+        "rationale": "Observed hardening gaps indicate incomplete secure application protection controls.",
+        "remediation": "Harden the web tier baseline and validate through application security testing.",
+        "evidence_links": [
+          "FND-0004",
+          "FND-0005"
+        ],
+        "mapping_confidence": 0.8
+      },
+      {
+        "framework": "nist80053",
+        "control_id": "SI-2",
+        "control_title": "Flaw Remediation",
+        "status": "Fail",
+        "rationale": "The observed version indicates delayed remediation of known security flaws.",
+        "remediation": "Apply vendor-supported versions and track remediation completion through change control.",
+        "evidence_links": [
+          "FND-0003"
+        ],
+        "mapping_confidence": 0.8
+      }
+    ],
+    "status_counts": {
+      "Partial": 5,
+      "Fail": 12,
+      "Not Assessed": 3
+    },
+    "gap_summary": "Control assessment for all produced 20 mapped controls with 12 failures, 5 partial results, and 0 passes."
+  },
+  "executive_summary": "AegisAI completed a defensive assessment using discovery, assessment, threat interpretation, and control mapping. The current run identified material exposure that should be remediated before broader production rollout.",
+  "threat_overview": "The assessed environment presents a critical risk posture driven by externally reachable services, web application weaknesses, and control coverage gaps.\n\nBusiness impact: An attacker could pivot from exposed services into credential theft, service disruption, or unauthorized access to regulated workloads if segmentation and monitoring are weak.\n\nLikely attack path: Enumerate exposed services, Exploit weak TLS or outdated public-facing software, Use remote administration exposure for persistence or lateral movement\n\nRemediation priorities: Restrict remote administration, Patch outdated internet-facing software, Strengthen logging and monitoring coverage",
+  "methodology": "Safe orchestration of discovery, assessment, threat enrichment, control mapping, and reporting using real tools when available and deterministic mock outputs otherwise.",
+  "report_artifacts": [
+    {
+      "report_type": "json",
+      "path": "outputs/findings.json",
+      "generated_at": "2026-04-19T16:01:29.332531Z"
+    },
+    {
+      "report_type": "markdown",
+      "path": "outputs/security_report.md",
+      "generated_at": "2026-04-19T16:01:29.332905Z"
+    },
+    {
+      "report_type": "html",
+      "path": "outputs/security_report.html",
+      "generated_at": "2026-04-19T16:01:29.354584Z"
+    },
+    {
+      "report_type": "pdf",
+      "path": "outputs/security_report.pdf",
+      "generated_at": "2026-04-19T16:01:29.363271Z"
+    },
+    {
+      "report_type": "run_json",
+      "path": "outputs/latest_run.json",
+      "generated_at": "2026-04-19T16:01:29.363288Z"
+    }
+  ],
+  "generated_at": "2026-04-19T16:01:29.330132Z"
+}
